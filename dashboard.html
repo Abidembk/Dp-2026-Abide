@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panelim - ToDoList</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="logo">
+                <span class="logo-icon">🎯</span> To<span>Do</span>List
+            </a>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html" class="nav-link active">Panelim</a></li>
+                <li><a href="todos.html" class="nav-link">Görevlerim</a></li>
+                <li><a href="habits.html" class="nav-link">Alışkanlıklarım</a></li>
+                <li class="nav-auth">
+                    <a href="#" id="logoutBtn" class="btn-login">Çıkış Yap</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-main">
+            <div class="welcome-section">
+                <h1>Hoş geldiniz, <span id="userName">Kullanıcı</span>! 👋</h1>
+                <p>Bugün ne yapacaksınız? Yeni bir görev ekleyerek başlayabilirsiniz.</p>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-info">
+                        <p class="stat-label">Toplam Görevler</p>
+                        <p class="stat-number" id="totalTodos">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <p class="stat-label">Tamamlananlar</p>
+                        <p class="stat-number" id="completedTodos">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-info">
+                        <p class="stat-label">Aktif Alışkanlıklar</p>
+                        <p class="stat-number" id="activeHabits">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tasks-section">
+                <h2>Yapılacaklar</h2>
+                <div class="task-input-group">
+                    <input type="text" id="todoInput" placeholder="Yeni görev ekle..." />
+                    <button class="btn-add" onclick="addTodo()">Ekle</button>
+                </div>
+                <ul class="task-list" id="todoList">
+                    <li class="empty-state">Henüz görev eklenmemiş. Başlamaya hazır mısın? 🚀</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="dashboard-sidebar">
+            <div class="sidebar-card">
+                <h3>📊 Bu Hafta</h3>
+                <p class="sidebar-text">Bugün: <strong id="todayCount">0</strong> görev</p>
+                <p class="sidebar-text">Bu haftada: <strong id="weekCount">0</strong> görev</p>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>🎯 Hedefiniz</h3>
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar" style="width: 0%"></div>
+                </div>
+                <p class="sidebar-text" id="progressText">0% tamamlandı</p>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>⚙️ Ayarlar</h3>
+                <button class="btn-settings">Profil Düzenle</button>
+                <button class="btn-settings" id="logoutBtnSidebar">Çıkış Yap</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <p>&copy; 2026 ToDoList. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

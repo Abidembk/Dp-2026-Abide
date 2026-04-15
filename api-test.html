@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        textarea { width: 100%; height: 100px; }
+    </style>
+</head>
+<body>
+    <h1>ToDoList API Test</h1>
+    
+    <div class="test">
+        <h2>1. Kayıt Test</h2>
+        <form id="registerForm">
+            <input type="text" name="fullname" placeholder="Ad Soyad" value="Test User"><br>
+            <input type="email" name="email" placeholder="E-posta" value="test@example.com"><br>
+            <input type="password" name="password" placeholder="Şifre" value="123456"><br>
+            <input type="password" name="confirm_password" placeholder="Şifre Onay" value="123456"><br>
+            <button type="button" onclick="testRegister()">Kayıt Testini Çalıştır</button>
+        </form>
+        <textarea id="registerResult"></textarea>
+    </div>
+
+    <div class="test">
+        <h2>2. Giriş Test</h2>
+        <form id="loginForm">
+            <input type="email" name="email" placeholder="E-posta" value="test@example.com"><br>
+            <input type="password" name="password" placeholder="Şifre" value="123456"><br>
+            <button type="button" onclick="testLogin()">Giriş Testini Çalıştır</button>
+        </form>
+        <textarea id="loginResult"></textarea>
+    </div>
+
+    <div class="test">
+        <h2>3. Veritabanı Kontrol</h2>
+        <button type="button" onclick="testDatabase()">Veritabanı Kontrol Testini Çalıştır</button>
+        <textarea id="databaseResult"></textarea>
+    </div>
+
+    <script>
+        async function testRegister() {
+            const form = document.getElementById('registerForm');
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch('register.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                document.getElementById('registerResult').value = JSON.stringify(data, null, 2);
+                document.getElementById('registerResult').className = data.success ? 'success' : 'error';
+            } catch (error) {
+                document.getElementById('registerResult').value = 'Hata: ' + error.message;
+                document.getElementById('registerResult').className = 'error';
+            }
+        }
+
+        async function testLogin() {
+            const form = document.getElementById('loginForm');
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch('login.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                document.getElementById('loginResult').value = JSON.stringify(data, null, 2);
+                document.getElementById('loginResult').className = data.success ? 'success' : 'error';
+            } catch (error) {
+                document.getElementById('loginResult').value = 'Hata: ' + error.message;
+                document.getElementById('loginResult').className = 'error';
+            }
+        }
+
+        async function testDatabase() {
+            try {
+                const response = await fetch('check-db.php');
+                const data = await response.json();
+                document.getElementById('databaseResult').value = JSON.stringify(data, null, 2);
+                document.getElementById('databaseResult').className = data.success ? 'success' : 'error';
+            } catch (error) {
+                document.getElementById('databaseResult').value = 'Hata: ' + error.message;
+                document.getElementById('databaseResult').className = 'error';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - ToDoList</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        .test-item { margin: 15px 0; padding: 15px; border: 1px solid #ddd; border-radius: 4px; }
+        .ok { background: #d4edda; border-color: #28a745; }
+        .error { background: #f8d7da; border-color: #dc3545; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        pre { background: #f4f4f4; padding: 10px; overflow-x: auto; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 ToDoList - Test Paneli</h1>
+        
+        <div class="test-item">
+            <h3>1. Dosya Kontrolü</h3>
+            <button onclick="testFiles()">Dosyaları Kontrol Et</button>
+            <div id="files-result"></div>
+        </div>
+
+        <div class="test-item">
+            <h3>2. Veritabanı Bağlantısı</h3>
+            <button onclick="testDatabase()">Veritabanını Kontrol Et</button>
+            <div id="db-result"></div>
+        </div>
+
+        <div class="test-item">
+            <h3>3. Register Endpoint Testi</h3>
+            <button onclick="testRegister()">Register.php Test Et</button>
+            <div id="register-result"></div>
+        </div>
+
+        <div class="test-item">
+            <h3>4. Console Çıktısı</h3>
+            <pre id="console-output">Konsol çıktısı burada görünecek...</pre>
+        </div>
+    </div>
+
+    <script>
+        let consoleOutput = [];
+
+        function log(message) {
+            console.log(message);
+            consoleOutput.push(message);
+            document.getElementById('console-output').textContent = consoleOutput.join('\n');
+        }
+
+        function testFiles() {
+            log('✓ Dosya kontrolü başladı...');
+            fetch('debug.php')
+                .then(r => r.json())
+                .then(data => {
+                    log('✓ debug.php çalışıyor!');
+                    log('PHP: ' + data.message);
+                    log('config.php: ' + data.files['config.php']);
+                    log('register.php: ' + data.files['register.php']);
+                    log('login.php: ' + data.files['login.php']);
+                    
+                    const result = document.getElementById('files-result');
+                    result.innerHTML = '<pre>' + JSON.stringify(data.files, null, 2) + '</pre>';
+                })
+                .catch(err => {
+                    log('✗ Hata: ' + err.message);
+                });
+        }
+
+        function testDatabase() {
+            log('✓ Veritabanı kontrolü başladı...');
+            fetch('debug.php')
+                .then(r => r.json())
+                .then(data => {
+                    log('Veritabanı durumu: ' + data.database.status);
+                    if (data.database.status === 'HATA') {
+                        log('✗ Hata: ' + data.database.message);
+                        log('💡 Çözüm: ' + data.database.suggestion);
+                    } else {
+                        log('✓ MySQL bağlı');
+                        log('Veritabanı: ' + data.database.db_status);
+                    }
+                    
+                    const result = document.getElementById('db-result');
+                    result.className = data.database.status === 'OK' ? 'ok' : 'error';
+                    result.innerHTML = '<pre>' + JSON.stringify(data.database, null, 2) + '</pre>';
+                })
+                .catch(err => {
+                    log('✗ Hata: ' + err.message);
+                });
+        }
+
+        function testRegister() {
+            log('✓ Register.php test başladı...');
+            
+            const formData = new FormData();
+            formData.append('fullname', 'Test Kullanıcı');
+            formData.append('email', 'test' + Date.now() + '@example.com');
+            formData.append('password', '123456');
+            formData.append('confirm_password', '123456');
+
+            fetch('register.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(r => {
+                log('✓ Response alındı: HTTP ' + r.status);
+                return r.text();
+            })
+            .then(text => {
+                log('Response text: ' + text.substring(0, 200));
+                try {
+                    const data = JSON.parse(text);
+                    log('✓ JSON parse başarılı');
+                    log('Mesaj: ' + data.message);
+                    
+                    const result = document.getElementById('register-result');
+                    result.className = data.success ? 'ok' : 'error';
+                    result.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                } catch (e) {
+                    log('✗ JSON parse hatası: ' + e.message);
+                    const result = document.getElementById('register-result');
+                    result.className = 'error';
+                    result.innerHTML = '<pre>HTML Yanıt:\n' + text + '</pre>';
+                }
+            })
+            .catch(err => {
+                log('✗ Fetch hatası: ' + err.message);
+            });
+        }
+
+        // Sayfa yüklendiğinde log bırak
+        window.addEventListener('load', function() {
+            log('🟢 Test paneli yüklendi');
+        });
+    </script>
+</body>
+</html>

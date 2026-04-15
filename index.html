@@ -1,0 +1,188 @@
+http://localhost/todolist/register.html<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 ToDoList | Alışkanlık Kazan</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🎯</span> To<span>Do</span>List
+        </a>
+
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+            <li><a href="features.php" class="nav-link">Özellikler</a></li>
+            <li><a href="about.php" class="nav-link">Hakkımızda</a></li>
+            
+            <li class="nav-auth">
+                <a href="login.html" class="btn-login">Giriş Yap</a>
+                <a href="register.html" class="btn-signup">Ücretsiz Başla</a>
+            </li>
+        </ul>
+
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+</nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Kötü Alışkanlıkları Bırak, <br><span>Yeni Bir Sen İnşa Et.</span></h1>
+            <p>Yapılacaklar listenle gününü planla, alışkanlık takipçisiyle disiplin kazan.</p>
+            <div class="hero-buttons">
+                <a href="login.html" class="btn-primary">Hemen Başla</a>
+                <a href="dashboard.html" class="btn-secondary">Paneli Gör</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="mockup-window">
+                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                <div class="mockup-content">
+                    <p>✓ Sabah Sporu (07:00)</p>
+                    <p>✓ 2 Litre Su İçildi</p>
+                    <p>○ Kitap Oku (20 Sayfa)</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="dashboard-section" id="tasks">
+    <div class="dashboard-container">
+        <aside class="dashboard-sidebar">
+            <div class="user-welcome">
+                <h3>Merhaba, <span>Kullanıcı!</span> 👋</h3>
+                <p>Bugün yapacak çok işin var.</p>
+            </div>
+            <div class="stats-card">
+                <div class="stat-box">
+                    <span class="stat-num">12</span>
+                    <span class="stat-label">Toplam</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">5</span>
+                    <span class="stat-label">Biten</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="task-board">
+            <div class="task-input-group">
+                <input type="text" placeholder="Yeni bir görev ekle..." id="todo-input">
+                <button class="btn-add">Ekle</button>
+            </div>
+
+            <div class="task-list-header">
+                <h4>Aktif Görevler</h4>
+            </div>
+
+            <ul class="task-list">
+                <li class="task-item">
+                    <div class="task-info">
+                        <input type="checkbox" class="task-check">
+                        <span>Sabah sporu yapılacak</span>
+                    </div>
+                    <button class="btn-delete">Sil</button>
+                </li>
+                <li class="task-item completed">
+                    <div class="task-info">
+                        <input type="checkbox" class="task-check" checked>
+                        <span>2 Litre su içildi</span>
+                    </div>
+                    <button class="btn-delete">Sil</button>
+                </li>
+            </ul>
+        </main>
+    </div>
+</section>
+
+<!-- Feature Cards Section -->
+<section class="features-showcase">
+    <div class="features-container">
+        <h2>Ana Özellikler</h2>
+        <p class="section-subtitle">Üç güçlü araçla hayatınızı düzenleyin</p>
+        
+        <div class="features-grid">
+            <!-- Panelim -->
+            <div class="feature-card">
+                <div class="feature-top">
+                    <span class="feature-icon">📊</span>
+                    <h3>Panelim</h3>
+                </div>
+                <p>Tüm görevlerinize ve alışkanlıklarınız bir bakışta görün. İstatistiklerinizi takip edin ve hedefinize ulaşın.</p>
+                <div class="feature-stats">
+                    <div class="stat">📋 Toplam Görevler</div>
+                    <div class="stat">✅ Tamamlananlar</div>
+                    <div class="stat">🔥 Aktif Alışkanlıklar</div>
+                </div>
+                <a href="register.html" class="feature-btn">Paneli Gör →</a>
+            </div>
+
+            <!-- Görevlerim -->
+            <div class="feature-card">
+                <div class="feature-top">
+                    <span class="feature-icon">✓</span>
+                    <h3>Görevlerim</h3>
+                </div>
+                <p>Günlük görevlerinizi organize edin. Öncelik belirleyin, tarih atayın ve ilerlemenizi takip edin.</p>
+                <div class="feature-stats">
+                    <div class="stat">➕ Görev Ekle</div>
+                    <div class="stat">🎯 Öncelik Ayarla</div>
+                    <div class="stat">📅 Tarih Belirle</div>
+                </div>
+                <a href="login.html" class="feature-btn">Görevleri Yönet →</a>
+            </div>
+
+            <!-- Alışkanlıklarım -->
+            <div class="feature-card">
+                <div class="feature-top">
+                    <span class="feature-icon">🔥</span>
+                    <h3>Alışkanlıklarım</h3>
+                </div>
+                <p>Her gün yeni alışkanlıklar kazanın. Katı takip edin ve motivasyonunuzu yükseğe tutun.</p>
+                <div class="feature-stats">
+                    <div class="stat">🎯 Hedef Belirle</div>
+                    <div class="stat">📈 İlerlemeyi Takip Et</div>
+                    <div class="stat">🏆 Başarı Kazan</div>
+                </div>
+                <a href="login.html" class="feature-btn">Alışkanlık Başla →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-content">
+            <a href="#" class="logo">To<span>Do</span>List</a>
+            <p>Görevlerinizi organize edin, hayatınızı kolaylaştırın.</p>
+        </div>
+        <div class="footer-links">
+            <h4>Hızlı Bağlantılar</h4>
+            <ul>
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="ozellikler.html">Özellikler</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            </ul>
+        </div>
+        <div class="footer-social">
+            <h4>Bizi Takip Edin</h4>
+            <div class="social-icons">
+                <span>Twitter</span>
+                <span>GitHub</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 ToDoList. Tüm hakları saklıdır.</p>
+    </div>
+</footer>
+</body>
+</html>

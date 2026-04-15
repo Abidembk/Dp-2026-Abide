@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ol - ToDoList</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <div class="login-card">
+        <div class="login-header">
+            <a href="index.html" class="logo">To<span>Do</span>List</a>
+            <h2>Aramıza Katılın!</h2>
+            <p>Ücretsiz hesabınızı oluşturun ve organize olmaya başlayın.</p>
+        </div>
+        
+        <form id="registerForm" method="POST" action="register.php">
+            <div class="form-group">
+                <label for="fullname">Ad Soyad</label>
+                <input type="text" id="fullname" name="fullname" placeholder="Adınız Soyadınız" required>
+            </div>
+            <div class="form-group">
+                <label for="email">E-posta</label>
+                <input type="email" id="email" name="email" placeholder="ornek@mail.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Şifre</label>
+                <input type="password" id="password" name="password" placeholder="En az 6 karakter" required>
+            </div>
+            <div class="form-group">
+                <label for="confirm-password">Şifre Tekrar</label>
+                <input type="password" id="confirm-password" name="confirm_password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-submit">Kayıt Ol</button>
+        </form>
+        
+        <div class="login-footer">
+            <p>Zaten hesabınız var mı? <a href="login.html">Giriş Yap</a></p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
